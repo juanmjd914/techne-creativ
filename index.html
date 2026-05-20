@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Techne Creativ — Agencia de marketing digital y diseño web en Chile. Páginas web, branding, community management y campañas Meta Ads.">
+<title>Techne Creativ — Agencia Digital en Chile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* Brand */
+  --bg:        #0a0a0a;
+  --bg-2:      #0d0d0d;
+  --bg-3:      #111111;
+  --bg-4:      #050505;
+  --line:      #1e1e1e;
+  --line-2:    #2a2a2a;
+  --text:      #f5f5f5;
+  --text-dim:  #a0a0a0;
+  --cyan:      #00FFFF;
+  --magenta:   #FF0040;
+  --yellow:    #FFE500;
+  --blue:      #0057FF;
+  --green:     #25D366;
+
+  /* Type */
+  --display: 'Syne', sans-serif;
+  --body:    'DM Sans', sans-serif;
+
+  /* Motion */
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --t-fast: .18s var(--ease);
+  --t-med:  .35s var(--ease);
+  --t-slow: .6s var(--ease);
+
+  /* Layout */
+  --wrap: 1240px;
+  --pad-x: clamp(1.25rem, 4vw, 3rem);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--text);
+  font-size:16px;
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:inherit}
+::selection{background:var(--magenta);color:#fff}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Typography ---------- */
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2.section-title{font-size:clamp(2rem,4.5vw,3.5rem);margin-bottom:.6rem}
+.section-sub{color:var(--text-dim);font-size:clamp(1rem,1.4vw,1.15rem);max-width:60ch;margin-bottom:3rem;text-wrap:pretty}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--body);font-weight:500;font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.18em;
+  color:var(--text-dim);
+  padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.02);
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+
+section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  font-family:var(--body);font-weight:600;font-size:.98rem;
+  padding:.95rem 1.6rem;border-radius:50px;
+  transition:transform var(--t-fast),box-shadow var(--t-med),background var(--t-med),color var(--t-med),border-color var(--t-med);
+  white-space:nowrap;
+}
+.btn-primary{background:var(--magenta);color:#fff}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 0 0 1px rgba(255,0,64,.4),0 10px 40px rgba(255,0,64,.45)}
+.btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:#fff;color:#0a0a0a;border-color:#fff}
+.btn-cyan{background:transparent;color:var(--cyan);border:1px solid rgba(0,255,255,.4)}
+.btn-cyan:hover{background:var(--cyan);color:#000;border-color:var(--cyan);box-shadow:0 0 30px rgba(0,255,255,.4)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{transform:scale(1.04);box-shadow:0 0 30px rgba(37,211,102,.5)}
+.btn-block{width:100%}
+
+/* ---------- Navbar ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1rem 0;
+  transition:background var(--t-med),backdrop-filter var(--t-med),border-color var(--t-med);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(10,10,10,.85);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom-color:rgba(255,255,255,.06);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;color:#fff}
+.brand-logo{width:42px;height:42px;flex-shrink:0;object-fit:contain;display:block}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-size:.94rem;color:#d8d8d8;font-weight:500;transition:color var(--t-fast);position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform var(--t-med)}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;align-items:center;gap:.75rem}
+.nav-cta .btn{padding:.65rem 1.1rem;font-size:.88rem}
+.hamburger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line-2);align-items:center;justify-content:center}
+.hamburger span{display:block;width:18px;height:1.5px;background:#fff;position:relative}
+.hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0;width:100%;height:1.5px;background:#fff;transition:transform var(--t-med),top var(--t-med)}
+.hamburger span::before{top:-6px}.hamburger span::after{top:6px}
+.hamburger.open span{background:transparent}
+.hamburger.open span::before{top:0;transform:rotate(45deg)}
+.hamburger.open span::after{top:0;transform:rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;top:0;right:0;height:100dvh;width:min(82vw,360px);
+  background:#111;border-left:1px solid var(--line);
+  transform:translateX(100%);transition:transform var(--t-slow);
+  z-index:99;padding:6rem 2rem 2rem;
+  display:flex;flex-direction:column;gap:1.4rem;
+}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{font-family:var(--display);font-weight:700;font-size:1.5rem;color:#fff}
+.mobile-menu .btn{margin-top:1rem;align-self:flex-start}
+.menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity var(--t-med);z-index:98}
+.menu-backdrop.open{opacity:1;pointer-events:auto}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;
+  overflow:hidden;
+  padding-top:6rem;padding-bottom:4rem;
+}
+#hero-video,#hero-canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,.75) 100%);z-index:1}
+.hero-overlay::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(255,0,64,.15) 0%,transparent 50%),
+             radial-gradient(ellipse at 70% 40%,rgba(0,255,255,.12) 0%,transparent 50%);
+  mix-blend-mode:screen;
+}
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-inner{max-width:880px}
+.hero h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(2.5rem,6vw,5rem);
+  line-height:1;letter-spacing:-.025em;
+  margin:1.6rem 0;color:#fff;
+}
+.gradient-text{
+  background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--cyan));
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:gradientShift 5s linear infinite;
+}
+@keyframes gradientShift{to{background-position:200% center}}
+.hero-sub{
+  font-size:clamp(1.05rem,1.5vw,1.25rem);
+  color:#d4d4d4;max-width:62ch;line-height:1.5;
+  margin-bottom:2.2rem;text-wrap:pretty;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:3rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero-stat .num{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1;letter-spacing:-.02em;color:#fff}
+.hero-stat .lbl{font-size:.85rem;color:var(--text-dim);margin-top:.3rem;letter-spacing:.02em}
+.hero-stat{position:relative;padding-left:1.2rem}
+.hero-stat::before{content:"";position:absolute;left:0;top:.25rem;bottom:.25rem;width:2px;background:linear-gradient(180deg,var(--cyan),var(--magenta))}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Servicios ---------- */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.section-head .left{max-width:60ch}
+
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.svc-card{
+  position:relative;
+  background:linear-gradient(180deg,#111 0%,#0d0d0d 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:2rem 1.75rem 1.75rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:border-color var(--t-med),box-shadow var(--t-med),transform var(--t-med);
+  overflow:hidden;
+}
+.svc-card::before{
+  content:"";position:absolute;inset:0;border-radius:18px;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(0,255,255,.08),transparent 50%);
+  opacity:0;transition:opacity var(--t-med);pointer-events:none;
+}
+.svc-card:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,255,255,.15);transform:translateY(-2px)}
+.svc-card:hover::before{opacity:1}
+.svc-card .icon{
+  width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;font-weight:600;
+  background:rgba(255,255,255,.03);border:1px solid var(--line-2);
+}
+.svc-card.cyan .icon{color:var(--cyan);border-color:rgba(0,255,255,.3);box-shadow:inset 0 0 20px rgba(0,255,255,.05)}
+.svc-card.magenta .icon{color:var(--magenta);border-color:rgba(255,0,64,.3);box-shadow:inset 0 0 20px rgba(255,0,64,.05)}
+.svc-card.yellow .icon{color:var(--yellow);border-color:rgba(255,229,0,.3);box-shadow:inset 0 0 20px rgba(255,229,0,.05)}
+.svc-card h3{font-size:1.35rem;font-family:var(--display)}
+.svc-card p{color:var(--text-dim);font-size:.95rem;flex:1}
+.svc-card .card-cta{
+  margin-top:.5rem;align-self:flex-start;
+  font-size:.88rem;font-weight:500;
+  color:#fff;display:inline-flex;align-items:center;gap:.4rem;
+  padding:.55rem 0;border-bottom:1px solid transparent;
+  transition:gap var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.svc-card .card-cta:hover{gap:.7rem;color:var(--cyan);border-color:var(--cyan)}
+.svc-card .num-tag{
+  position:absolute;top:1.4rem;right:1.5rem;
+  font-family:var(--display);font-weight:700;font-size:.85rem;
+  color:rgba(255,255,255,.18);letter-spacing:.05em;
+}
+
+/* ---------- Paquetes ---------- */
+.pkg-section{background:linear-gradient(180deg,#0a0a0a 0%,#0d0d0d 50%,#0a0a0a 100%)}
+.pkg-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;align-items:stretch;
+}
+.pkg{
+  position:relative;
+  background:#0f0f0f;border:1px solid var(--line);
+  border-radius:18px;padding:1.75rem 1.4rem;
+  display:flex;flex-direction:column;
+  transition:transform var(--t-med),border-color var(--t-med),box-shadow var(--t-med);
+}
+.pkg:hover{transform:translateY(-4px);border-color:#333}
+.pkg.featured{
+  border:2px solid var(--magenta);
+  background:linear-gradient(180deg,#150209 0%,#0f0f0f 100%);
+  box-shadow:0 0 40px rgba(255,0,64,.18);
+}
+.pkg-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--magenta);color:#fff;
+  font-size:.7rem;font-weight:600;letter-spacing:.12em;
+  padding:.4rem .9rem;border-radius:999px;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(255,0,64,.4);
+}
+.pkg .pkg-name{font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.14em;margin-bottom:.8rem}
+.pkg h3{font-family:var(--display);font-size:1.4rem;line-height:1.1;margin-bottom:1rem}
+.pkg .price{
+  font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;
+  margin-bottom:.4rem;letter-spacing:-.02em;
+}
+.pkg.featured .price{color:var(--magenta)}
+.pkg .price-sub{font-size:.78rem;color:var(--text-dim);margin-bottom:1.4rem;min-height:1.2em}
+.pkg ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.6rem;flex:1}
+.pkg li{font-size:.84rem;color:#cfcfcf;padding-left:1.4rem;position:relative;line-height:1.45}
+.pkg li::before{
+  content:"";position:absolute;left:0;top:.5em;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);
+}
+.pkg.featured li::before{background:var(--magenta)}
+.pkg .btn{font-size:.85rem;padding:.75rem 1rem;width:100%}
+
+/* ---------- Nosotros ---------- */
+.nosotros-section{position:relative;overflow:hidden}
+.nosotros-section::before{
+  content:"";position:absolute;left:-20%;top:30%;
+  width:50%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,255,255,.08),transparent 60%);
+  filter:blur(40px);pointer-events:none;
+}
+.nosotros-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:1100px}
+.why-item{
+  background:#111;border:1px solid var(--line);
+  border-radius:16px;padding:1.6rem 1.6rem;
+  display:flex;gap:1.1rem;align-items:flex-start;
+  transition:border-color var(--t-med),transform var(--t-med),background var(--t-med);
+}
+.why-item:nth-child(odd){transform:translateY(0)}
+.why-item:nth-child(even){transform:translateY(2rem)}
+.why-item:hover{border-color:#333;background:#141414}
+.why-icon{
+  width:48px;height:48px;flex-shrink:0;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;background:rgba(255,255,255,.04);
+  border:1px solid var(--line-2);
+}
+.why-item.c1 .why-icon{color:var(--yellow);border-color:rgba(255,229,0,.3)}
+.why-item.c2 .why-icon{color:var(--magenta);border-color:rgba(255,0,64,.3)}
+.why-item.c3 .why-icon{color:var(--cyan);border-color:rgba(0,255,255,.3)}
+.why-item.c4 .why-icon{color:var(--blue);border-color:rgba(0,87,255,.45)}
+.why-item.c5 .why-icon{color:var(--magenta);border-color:rgba(255,0,64,.3)}
+.why-item h3{font-size:1.15rem;font-family:var(--display);margin-bottom:.3rem}
+.why-item p{color:var(--text-dim);font-size:.94rem}
+
+/* ---------- Proceso ---------- */
+.proceso-section{background:#0d0d0d;border-top:1px solid #161616;border-bottom:1px solid #161616}
+.proceso-timeline{position:relative;margin-top:3rem}
+.proceso-line{
+  position:absolute;top:36px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--magenta));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1.4s var(--ease);
+}
+.proceso-line.in{transform:scaleX(1)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
+.step{display:flex;flex-direction:column;gap:1rem;opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.steps.in .step{opacity:1;transform:none}
+.steps.in .step:nth-child(1){transition-delay:.2s}
+.steps.in .step:nth-child(2){transition-delay:.4s}
+.steps.in .step:nth-child(3){transition-delay:.6s}
+.steps.in .step:nth-child(4){transition-delay:.8s}
+.step-dot{
+  width:72px;height:72px;border-radius:50%;
+  background:#0d0d0d;border:2px solid #1e1e1e;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-weight:800;font-size:1.8rem;
+  background-clip:padding-box;
+  position:relative;z-index:2;
+}
+.step-dot span{
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+.step h3{font-size:1.2rem;font-family:var(--display)}
+.step p{color:var(--text-dim);font-size:.94rem}
+
+/* ---------- Resultados ---------- */
+.resultados-section{background:#0d0d0d}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:5rem}
+.kpi{
+  background:linear-gradient(180deg,#111 0%,#0d0d0d 100%);
+  border:1px solid var(--line);
+  border-radius:18px;padding:2rem 1.5rem;
+  text-align:left;position:relative;overflow:hidden;
+}
+.kpi .num{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(2.4rem,4.5vw,3.6rem);line-height:1;letter-spacing:-.03em;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+.kpi .lbl{color:#d4d4d4;margin-top:.6rem;font-size:.98rem}
+.kpi::after{
+  content:"";position:absolute;right:-30px;bottom:-30px;
+  width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,255,255,.08),transparent 65%);
+}
+.kpi:nth-child(2)::after{background:radial-gradient(circle,rgba(255,0,64,.08),transparent 65%)}
+.kpi:nth-child(3)::after{background:radial-gradient(circle,rgba(255,229,0,.07),transparent 65%)}
+.kpi:nth-child(4)::after{background:radial-gradient(circle,rgba(0,87,255,.1),transparent 65%)}
+
+.testimonios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.tcard{
+  background:#111;border:1px solid #222;
+  border-radius:18px;padding:2rem 1.75rem;
+  display:flex;flex-direction:column;gap:1.2rem;
+}
+.tcard blockquote{font-size:1rem;color:#e0e0e0;line-height:1.55;text-wrap:pretty}
+.tcard blockquote::before{content:"“";font-family:var(--display);font-size:2.5rem;line-height:0;color:var(--magenta);display:block;margin-bottom:1.2rem}
+.tcard .who{display:flex;align-items:center;gap:.85rem;margin-top:auto}
+.avatar{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-weight:700;color:#0a0a0a;font-size:1rem;
+  flex-shrink:0;
+}
+.avatar.a1{background:linear-gradient(135deg,var(--cyan),var(--blue))}
+.avatar.a2{background:linear-gradient(135deg,var(--magenta),var(--yellow))}
+.avatar.a3{background:linear-gradient(135deg,var(--yellow),var(--magenta))}
+.who .name{font-weight:600;color:#fff;font-size:.95rem}
+.who .role{color:var(--text-dim);font-size:.82rem;margin-top:.1rem}
+
+/* ---------- Contacto ---------- */
+.contact-section{background:linear-gradient(180deg,#0a0a0a 0%,#0d0d0d 100%)}
+.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:start}
+.form-card{
+  background:#0f0f0f;border:1px solid var(--line);
+  border-radius:22px;padding:clamp(1.75rem,3vw,2.5rem);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.field label{font-size:.82rem;color:var(--text-dim);font-weight:500;letter-spacing:.02em}
+.field input,.field select,.field textarea{
+  background:#111;border:1px solid var(--line-2);
+  border-radius:12px;padding:.9rem 1rem;
+  font-size:.95rem;color:#fff;
+  transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+  width:100%;
+}
+.field input::placeholder,.field textarea::placeholder{color:#555}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--cyan);background:#0c0c0c;
+  box-shadow:0 0 0 3px rgba(0,255,255,.12);
+}
+.field textarea{resize:vertical;min-height:110px;font-family:var(--body)}
+.field select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23888' d='M6 8L0 0h12z'/></svg>");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
+.field input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8) hue-rotate(180deg)}
+.btn-submit{margin-top:.5rem}
+.btn-submit .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:none}
+.btn-submit.loading .spinner{display:inline-block}
+.btn-submit.loading{opacity:.7;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#success{
+  display:none;
+  background:linear-gradient(135deg,rgba(0,255,255,.08),rgba(255,0,64,.05));
+  border:1px solid rgba(0,255,255,.3);
+  border-radius:18px;padding:2.5rem;
+  text-align:center;
+}
+#success h3{font-family:var(--display);font-size:1.6rem;margin:1rem 0 .8rem;color:#fff}
+#success p{color:#d0d0d0;line-height:1.6;max-width:46ch;margin:0 auto}
+#success .check{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto;font-size:2rem;color:#0a0a0a;
+}
+.form-error{color:var(--magenta);font-size:.88rem;margin-top:1rem;display:none}
+.form-error.show{display:block}
+
+.contact-info{display:flex;flex-direction:column;gap:1rem}
+.info-card{
+  background:#111;border:1px solid var(--line);
+  border-radius:16px;padding:1.5rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  transition:border-color var(--t-med);
+}
+.info-card:hover{border-color:#333}
+.info-card .ic{
+  width:44px;height:44px;flex-shrink:0;
+  border-radius:12px;background:rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  border:1px solid var(--line-2);
+}
+.info-card .title{font-weight:600;color:#fff;font-size:.95rem}
+.info-card .desc{color:var(--text-dim);font-size:.85rem;margin-top:.15rem;word-break:break-word}
+.contact-buttons{display:flex;flex-direction:column;gap:.7rem;margin-top:.5rem}
+
+/* ---------- Floating WhatsApp ---------- */
+.float-wa{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 30px rgba(37,211,102,.4);
+  transition:transform var(--t-med);
+}
+.float-wa:hover{transform:scale(1.08)}
+.float-wa::before{
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid var(--green);
+  animation:pulseRing 2s infinite;
+}
+@keyframes pulseRing{
+  0%{transform:scale(.95);opacity:.7}
+  70%{transform:scale(1.3);opacity:0}
+  100%{transform:scale(1.3);opacity:0}
+}
+.float-wa .tooltip{
+  position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%) translateX(8px);
+  background:#111;color:#fff;font-size:.82rem;padding:.55rem .85rem;border-radius:8px;
+  white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity var(--t-med),transform var(--t-med);
+  border:1px solid var(--line-2);
+}
+.float-wa:hover .tooltip{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* ---------- Footer ---------- */
+.footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 0 2rem;margin-top:0}
+.footer-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.footer-brand{max-width:300px}
+.footer-brand p{color:var(--text-dim);font-size:.9rem;margin-top:1rem;line-height:1.55}
+.footer-col h4{font-family:var(--body);font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;color:var(--text-dim);margin-bottom:1rem;font-weight:500}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-col a{color:#cfcfcf;font-size:.92rem;transition:color var(--t-fast)}
+.footer-col a:hover{color:var(--cyan)}
+.socials{display:flex;gap:.6rem;margin-top:1rem}
+.socials a{
+  width:38px;height:38px;border-radius:50%;
+  background:#111;border:1px solid var(--line-2);
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--t-fast);
+}
+.socials a:hover{background:#fff;color:#0a0a0a;transform:translateY(-2px)}
+.footer-bottom{
+  border-top:1px solid #161616;padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+  font-size:.85rem;color:var(--text-dim);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .pkg-grid{grid-template-columns:repeat(4,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;margin:0 calc(var(--pad-x) * -1);padding-left:var(--pad-x);padding-right:var(--pad-x)}
+  .pkg{scroll-snap-align:start;min-width:260px}
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:2.5rem}
+  .proceso-line{display:none}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonios-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+@media (max-width:768px){
+  .pkg-grid{grid-template-columns:repeat(5,85%);overflow-x:auto;scroll-snap-type:x mandatory}
+  .cards-grid{grid-template-columns:1fr}
+  .nosotros-grid{grid-template-columns:1fr}
+  .why-item:nth-child(even){transform:none}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stat{padding-left:0;border-left:none}
+  .hero-stat::before{display:none}
+  .nav-cta .btn:not(.hamburger){display:none}
+  .hero{padding-top:5rem}
+}
+@media (max-width:480px){
+  .steps{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+  .footer-grid{flex-direction:column}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ============================================================
+   THEME PRESETS — Tweakable backgrounds
+   Hero permanece oscuro porque tiene video; el resto cambia.
+   ============================================================ */
+body{transition:background-color .4s var(--ease),color .4s var(--ease)}
+
+/* GRAFITO — gris carbón, sigue oscuro */
+body[data-theme="grafito"]{
+  --bg:#1a1a1c; --bg-2:#1d1d20; --bg-3:#252528; --bg-4:#141416;
+  --line:#2e2e32; --line-2:#3a3a40;
+  --text:#f5f5f5; --text-dim:#a8a8ad;
+}
+body[data-theme="grafito"] .proceso-section,
+body[data-theme="grafito"] .resultados-section{background:#1d1d20}
+body[data-theme="grafito"] .pkg-section{background:linear-gradient(180deg,#1a1a1c 0%,#1d1d20 50%,#1a1a1c 100%)}
+body[data-theme="grafito"] .contact-section{background:linear-gradient(180deg,#1a1a1c 0%,#1d1d20 100%)}
+body[data-theme="grafito"] .tcard,
+body[data-theme="grafito"] .info-card,
+body[data-theme="grafito"] .why-item,
+body[data-theme="grafito"] .mobile-menu{background:#252528}
+body[data-theme="grafito"] .footer{background:#141416;border-top-color:#2e2e32}
+body[data-theme="grafito"] .pkg,
+body[data-theme="grafito"] .form-card{background:#222225}
+body[data-theme="grafito"] .svc-card,
+body[data-theme="grafito"] .kpi{background:linear-gradient(180deg,#252528 0%,#1d1d20 100%)}
+body[data-theme="grafito"] .field input,
+body[data-theme="grafito"] .field select,
+body[data-theme="grafito"] .field textarea{background:#1a1a1c;border-color:#3a3a40}
+body[data-theme="grafito"] .nav.scrolled{background:rgba(26,26,28,.85)}
+
+/* CREMA — claro elegante, texto oscuro */
+body[data-theme="crema"]{
+  --bg:#f5f3ef; --bg-2:#efece6; --bg-3:#ffffff; --bg-4:#ebe7df;
+  --line:#e2dfd6; --line-2:#cfcbc0;
+  --text:#0a0a0a; --text-dim:#5a5a5a;
+}
+body[data-theme="crema"] .proceso-section,
+body[data-theme="crema"] .resultados-section{background:#efece6;border-color:#e2dfd6}
+body[data-theme="crema"] .pkg-section{background:linear-gradient(180deg,#f5f3ef 0%,#efece6 50%,#f5f3ef 100%)}
+body[data-theme="crema"] .contact-section{background:linear-gradient(180deg,#f5f3ef 0%,#efece6 100%)}
+body[data-theme="crema"] .tcard,
+body[data-theme="crema"] .info-card,
+body[data-theme="crema"] .why-item{background:#ffffff;border-color:#e2dfd6}
+body[data-theme="crema"] .footer{background:#ebe7df;border-top-color:#d8d3c8}
+body[data-theme="crema"] .pkg{background:#ffffff;border-color:#e2dfd6}
+body[data-theme="crema"] .form-card{background:#ffffff;border-color:#e2dfd6}
+body[data-theme="crema"] .svc-card{background:linear-gradient(180deg,#ffffff 0%,#fafaf6 100%);border-color:#e2dfd6}
+body[data-theme="crema"] .kpi{background:linear-gradient(180deg,#ffffff 0%,#faf8f3 100%);border-color:#e2dfd6}
+body[data-theme="crema"] .field input,
+body[data-theme="crema"] .field select,
+body[data-theme="crema"] .field textarea{background:#faf8f3;border-color:#d8d3c8;color:#0a0a0a}
+body[data-theme="crema"] .field input::placeholder,
+body[data-theme="crema"] .field textarea::placeholder{color:#999}
+body[data-theme="crema"] .field input[type=date]::-webkit-calendar-picker-indicator{filter:none}
+body[data-theme="crema"] .field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23666' d='M6 8L0 0h12z'/></svg>")}
+body[data-theme="crema"] .nav.scrolled{background:rgba(245,243,239,.88);border-bottom-color:rgba(0,0,0,.06)}
+body[data-theme="crema"] .brand,
+body[data-theme="crema"] .nav-links a,
+body[data-theme="crema"] .footer-bottom,
+body[data-theme="crema"] .footer-col a{color:#1a1a1a}
+body[data-theme="crema"] .nav-links a{color:#3a3a3a}
+body[data-theme="crema"] .footer-col h4{color:#666}
+body[data-theme="crema"] .svc-card h3,
+body[data-theme="crema"] .pkg h3,
+body[data-theme="crema"] .why-item h3,
+body[data-theme="crema"] .step h3,
+body[data-theme="crema"] .who .name,
+body[data-theme="crema"] .info-card .title,
+body[data-theme="crema"] .tcard blockquote,
+body[data-theme="crema"] h2.section-title{color:#0a0a0a}
+body[data-theme="crema"] .pkg li{color:#3a3a3a}
+body[data-theme="crema"] .step-dot{background:#ffffff;border-color:#e2dfd6}
+body[data-theme="crema"] .btn-ghost{color:#0a0a0a;border-color:#0a0a0a}
+body[data-theme="crema"] .btn-ghost:hover{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+body[data-theme="crema"] .hamburger{border-color:#cfcbc0}
+body[data-theme="crema"] .hamburger span,
+body[data-theme="crema"] .hamburger span::before,
+body[data-theme="crema"] .hamburger span::after{background:#0a0a0a}
+body[data-theme="crema"] .mobile-menu{background:#ffffff;border-left-color:#e2dfd6}
+body[data-theme="crema"] .mobile-menu a{color:#0a0a0a}
+body[data-theme="crema"] .socials a{background:#ffffff;border-color:#e2dfd6;color:#0a0a0a}
+body[data-theme="crema"] .socials a:hover{background:#0a0a0a;color:#fff}
+body[data-theme="crema"] #success{background:linear-gradient(135deg,rgba(0,255,255,.06),rgba(255,0,64,.04));border-color:rgba(255,0,64,.25)}
+body[data-theme="crema"] #success h3{color:#0a0a0a}
+body[data-theme="crema"] #success p{color:#3a3a3a}
+body[data-theme="crema"] .svc-card .num-tag{color:rgba(0,0,0,.18)}
+body[data-theme="crema"] .svc-card .card-cta{color:#0a0a0a}
+body[data-theme="crema"] .pkg.featured{background:linear-gradient(180deg,#fff5f7 0%,#ffffff 100%);box-shadow:0 0 40px rgba(255,0,64,.12)}
+
+/* MARFIL — muy claro, casi blanco */
+body[data-theme="marfil"]{
+  --bg:#fafaf7; --bg-2:#f4f3ee; --bg-3:#ffffff; --bg-4:#eeede7;
+  --line:#e8e6df; --line-2:#d4d1c8;
+  --text:#0a0a0a; --text-dim:#666;
+}
+body[data-theme="marfil"] .proceso-section,
+body[data-theme="marfil"] .resultados-section{background:#f4f3ee}
+body[data-theme="marfil"] .pkg-section{background:linear-gradient(180deg,#fafaf7 0%,#f4f3ee 50%,#fafaf7 100%)}
+body[data-theme="marfil"] .contact-section{background:linear-gradient(180deg,#fafaf7 0%,#f4f3ee 100%)}
+body[data-theme="marfil"] .tcard,
+body[data-theme="marfil"] .info-card,
+body[data-theme="marfil"] .why-item,
+body[data-theme="marfil"] .pkg,
+body[data-theme="marfil"] .form-card{background:#ffffff;border-color:#e8e6df}
+body[data-theme="marfil"] .footer{background:#eeede7;border-top-color:#d4d1c8}
+body[data-theme="marfil"] .svc-card{background:linear-gradient(180deg,#ffffff 0%,#fafaf7 100%);border-color:#e8e6df}
+body[data-theme="marfil"] .kpi{background:linear-gradient(180deg,#ffffff 0%,#f4f3ee 100%);border-color:#e8e6df}
+body[data-theme="marfil"] .field input,
+body[data-theme="marfil"] .field select,
+body[data-theme="marfil"] .field textarea{background:#fafaf7;border-color:#d4d1c8;color:#0a0a0a}
+body[data-theme="marfil"] .field input::placeholder,
+body[data-theme="marfil"] .field textarea::placeholder{color:#aaa}
+body[data-theme="marfil"] .field input[type=date]::-webkit-calendar-picker-indicator{filter:none}
+body[data-theme="marfil"] .field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23666' d='M6 8L0 0h12z'/></svg>")}
+body[data-theme="marfil"] .nav.scrolled{background:rgba(250,250,247,.88);border-bottom-color:rgba(0,0,0,.06)}
+body[data-theme="marfil"] .brand,
+body[data-theme="marfil"] .footer-col a,
+body[data-theme="marfil"] .footer-bottom{color:#1a1a1a}
+body[data-theme="marfil"] .nav-links a{color:#3a3a3a}
+body[data-theme="marfil"] .footer-col h4{color:#666}
+body[data-theme="marfil"] .svc-card h3,
+body[data-theme="marfil"] .pkg h3,
+body[data-theme="marfil"] .why-item h3,
+body[data-theme="marfil"] .step h3,
+body[data-theme="marfil"] .who .name,
+body[data-theme="marfil"] .info-card .title,
+body[data-theme="marfil"] .tcard blockquote,
+body[data-theme="marfil"] h2.section-title{color:#0a0a0a}
+body[data-theme="marfil"] .pkg li{color:#3a3a3a}
+body[data-theme="marfil"] .step-dot{background:#ffffff;border-color:#e8e6df}
+body[data-theme="marfil"] .btn-ghost{color:#0a0a0a;border-color:#0a0a0a}
+body[data-theme="marfil"] .btn-ghost:hover{background:#0a0a0a;color:#fff}
+body[data-theme="marfil"] .hamburger{border-color:#d4d1c8}
+body[data-theme="marfil"] .hamburger span,
+body[data-theme="marfil"] .hamburger span::before,
+body[data-theme="marfil"] .hamburger span::after{background:#0a0a0a}
+body[data-theme="marfil"] .mobile-menu{background:#ffffff;border-left-color:#e8e6df}
+body[data-theme="marfil"] .mobile-menu a{color:#0a0a0a}
+body[data-theme="marfil"] .socials a{background:#ffffff;border-color:#e8e6df;color:#0a0a0a}
+body[data-theme="marfil"] .socials a:hover{background:#0a0a0a;color:#fff}
+body[data-theme="marfil"] #success h3{color:#0a0a0a}
+body[data-theme="marfil"] #success p{color:#3a3a3a}
+body[data-theme="marfil"] .svc-card .num-tag{color:rgba(0,0,0,.15)}
+body[data-theme="marfil"] .svc-card .card-cta{color:#0a0a0a}
+body[data-theme="marfil"] .pkg.featured{background:linear-gradient(180deg,#fff5f7 0%,#ffffff 100%);box-shadow:0 0 40px rgba(255,0,64,.12)}
+
+/* ============================================================
+   TWEAKS PANEL
+   ============================================================ */
+.tweaks-panel{
+  position:fixed;bottom:24px;left:24px;z-index:10000;
+  width:280px;background:rgba(15,15,17,.95);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid #2a2a2a;border-radius:16px;
+  padding:1.1rem 1.1rem 1.2rem;
+  color:#fff;font-family:var(--body);
+  box-shadow:0 16px 60px rgba(0,0,0,.5);
+  display:none;
+}
+.tweaks-panel.open{display:block;animation:tweaksIn .25s var(--ease)}
+@keyframes tweaksIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tweaks-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid #2a2a2a;
+}
+.tweaks-head h4{font-family:var(--display);font-size:.95rem;font-weight:700}
+.tweaks-close{
+  width:24px;height:24px;border-radius:6px;background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  color:#aaa;transition:background var(--t-fast);
+}
+.tweaks-close:hover{background:#222;color:#fff}
+.tweaks-group{margin-bottom:1rem}
+.tweaks-group:last-child{margin-bottom:0}
+.tweaks-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#888;margin-bottom:.55rem;font-weight:500}
+.tweaks-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.tw-swatch{
+  aspect-ratio:1;border-radius:10px;border:2px solid transparent;
+  position:relative;cursor:pointer;overflow:hidden;
+  transition:transform var(--t-fast),border-color var(--t-fast);
+}
+.tw-swatch:hover{transform:translateY(-2px)}
+.tw-swatch.active{border-color:#fff}
+.tw-swatch::after{
+  content:attr(data-label);
+  position:absolute;left:0;right:0;bottom:0;
+  font-size:.62rem;text-align:center;padding:.15rem 0;
+  background:rgba(0,0,0,.55);color:#fff;letter-spacing:.04em;
+}
+@media (max-width:560px){
+  .tweaks-panel{bottom:auto;top:80px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:340px}
+  .tweaks-panel.open{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Techne Creativ — Inicio">
+      <img class="brand-logo" src="assets/logo.png" alt="Techne Creativ" width="42" height="42">
+      <span>Techne Creativ</span>
+    </a>
+    <ul class="nav-links" role="menubar">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#paquetes">Paquetes</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Agendar cita</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#servicios">Servicios</a>
+  <a href="#paquetes">Paquetes</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#contacto">Contacto</a>
+  <a class="btn btn-primary" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Agendar cita</a>
+</aside>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <video id="hero-video" autoplay muted loop playsinline poster="">
+    <source src="assets/hero.mp4" type="video/mp4">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260518_003132_8b7edcb6-c64d-4a52-a9ca-879942e122ad.mp4" type="video/mp4">
+  </video>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+
+  <div class="wrap hero-content">
+    <div class="hero-inner">
+      <span class="eyebrow" data-hero="badge">Agencia Digital en Chile</span>
+      <h1 data-hero="headline">Transformamos tu marca en una <span class="gradient-text">máquina de ventas</span> digital</h1>
+      <p class="hero-sub" data-hero="sub">Diseño web, community management, branding e identidad visual para microempresas que quieren crecer con estrategia, contenido y resultados.</p>
+      <div class="hero-ctas" data-hero="ctas">
+        <a class="btn btn-primary" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Agenda tu consulta gratis →</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="hero-stats" data-hero="stats">
+        <div class="hero-stat"><div class="num">50+</div><div class="lbl">Clientes</div></div>
+        <div class="hero-stat"><div class="num">3</div><div class="lbl">Años de experiencia</div></div>
+        <div class="hero-stat"><div class="num">100%</div><div class="lbl">Satisfacción</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios" data-screen-label="01 Servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="left">
+        <span class="eyebrow">Servicios</span>
+        <h2 class="section-title" style="margin-top:1rem">Lo que hacemos por tu negocio</h2>
+        <p class="section-sub">Servicios completos pensados para microempresas chilenas que quieren vender más, comunicar mejor y construir una marca que se note.</p>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <article class="svc-card cyan reveal">
+        <span class="num-tag">01</span>
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Páginas Web</h3>
+        <p>Tu presencia digital profesional desde cero. Diseño rápido, responsive y optimizado para vender.</p>
+        <a class="card-cta" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Quiero este servicio →</a>
+      </article>
+
+      <article class="svc-card magenta reveal">
+        <span class="num-tag">02</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <h3>Marketing Digital</h3>
+        <p>Estrategia completa para crecer online. Plan integral con métricas claras y resultados medibles.</p>
+        <a class="card-cta" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Quiero este servicio →</a>
+      </article>
+
+      <article class="svc-card cyan reveal">
+        <span class="num-tag">03</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Community Management</h3>
+        <p>Gestión profesional de tus redes sociales con contenido propio y respuesta diaria a tu comunidad.</p>
+        <a class="card-cta" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Quiero este servicio →</a>
+      </article>
+
+      <article class="svc-card magenta reveal">
+        <span class="num-tag">04</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>Campañas Meta Ads</h3>
+        <p>Publicidad en Facebook e Instagram que convierte. Segmentación quirúrgica y creatividades testeadas.</p>
+        <a class="card-cta" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Quiero este servicio →</a>
+      </article>
+
+      <article class="svc-card yellow reveal">
+        <span class="num-tag">05</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9 12 2"/></svg></div>
+        <h3>Branding & Identidad</h3>
+        <p>Tu marca con carácter y coherencia visual. Logo, paleta, tipografía y manual de uso completo.</p>
+        <a class="card-cta" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Quiero este servicio →</a>
+      </article>
+
+      <article class="svc-card cyan reveal">
+        <span class="num-tag">06</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Catálogos WhatsApp</h3>
+        <p>Vende directamente desde WhatsApp con un catálogo profesional, ordenado y siempre actualizado.</p>
+        <a class="card-cta" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Quiero este servicio →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAQUETES ============ -->
+<section id="paquetes" class="pkg-section" data-screen-label="02 Paquetes">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:3rem;max-width:60ch">
+      <span class="eyebrow">Paquetes</span>
+      <h2 class="section-title" style="margin-top:1rem">Elige el plan perfecto para tu negocio</h2>
+      <p class="section-sub" style="margin-bottom:0">Soluciones pensadas para microempresas que quieren vender más sin complicarse con la parte técnica.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <article class="pkg reveal">
+        <div class="pkg-name">Plan 01</div>
+        <h3>Sitio Web Gratis</h3>
+        <div class="price">$39.990</div>
+        <div class="price-sub">CLP mensual · por 1 año</div>
+        <ul>
+          <li>Página web · 4 secciones</li>
+          <li>Certificado SSL gratis</li>
+          <li>Dominio 1 año · $20.000 CLP</li>
+          <li>Alojamiento por 1 año</li>
+          <li>SEO básico</li>
+        </ul>
+        <a class="btn btn-cyan" href="#contacto">Quiero este plan</a>
+      </article>
+
+      <article class="pkg reveal">
+        <div class="pkg-name">Plan 02</div>
+        <h3>Landing Page</h3>
+        <div class="price">$70.000</div>
+        <div class="price-sub">CLP + Dominio $20.000</div>
+        <ul>
+          <li>Landing Page · 1 página por 1 año</li>
+          <li>Visualización de productos</li>
+          <li>Certificado SSL gratis</li>
+          <li>Alojamiento por 1 año</li>
+          <li>Botón de WhatsApp</li>
+        </ul>
+        <a class="btn btn-cyan" href="#contacto">Quiero este plan</a>
+      </article>
+
+      <article class="pkg reveal">
+        <div class="pkg-name">Plan 03</div>
+        <h3>Página Web</h3>
+        <div class="price">$120.000</div>
+        <div class="price-sub">CLP · pago único</div>
+        <ul>
+          <li>Dominio gratis por 1 año</li>
+          <li>Página web · 4 secciones</li>
+          <li>Alojamiento + SSL incluidos</li>
+          <li>Formulario + botón WhatsApp</li>
+          <li>Auto administrable · SEO básico</li>
+          <li>2 correcciones incluidas</li>
+        </ul>
+        <a class="btn btn-cyan" href="#contacto">Quiero este plan</a>
+      </article>
+
+      <article class="pkg reveal">
+        <div class="pkg-name">Plan 04</div>
+        <h3>E-commerce</h3>
+        <div class="price">$230.000</div>
+        <div class="price-sub">CLP · pago único</div>
+        <ul>
+          <li>Tienda en línea · 20 artículos cargados</li>
+          <li>Dominio gratis por 1 año</li>
+          <li>Página web · 4 secciones</li>
+          <li>Alojamiento + SSL incluidos</li>
+          <li>Formulario + botón WhatsApp</li>
+          <li>Auto administrable · SEO básico</li>
+          <li>2 correcciones incluidas</li>
+        </ul>
+        <a class="btn btn-cyan" href="#contacto">Quiero este plan</a>
+      </article>
+
+      <article class="pkg featured reveal">
+        <div class="pkg-badge">MÁS COMPLETO</div>
+        <div class="pkg-name">Plan 05 · Premium</div>
+        <h3>Premium ⭐</h3>
+        <div class="price">$499.990</div>
+        <div class="price-sub">CLP · pago único</div>
+        <ul>
+          <li>Tienda en línea · 50 artículos</li>
+          <li>Dominio gratis · 1 año</li>
+          <li>Alojamiento + SSL incluidos</li>
+          <li>Página web · 4 secciones</li>
+          <li>Formulario + botón WhatsApp</li>
+          <li>Auto administrable · SEO básico</li>
+          <li>2 correcciones incluidas</li>
+          <li>Branding desde cero</li>
+          <li>Marketing digital integral</li>
+          <li>Community management</li>
+          <li>Campaña Meta Ads</li>
+          <li>Catálogo inteligente WhatsApp</li>
+        </ul>
+        <a class="btn btn-primary" href="#contacto">Quiero el Premium</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section id="proceso" class="proceso-section" data-screen-label="03 Proceso">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch">
+      <span class="eyebrow">Proceso</span>
+      <h2 class="section-title" style="margin-top:1rem">Así trabajamos contigo</h2>
+      <p class="section-sub">Un proceso ordenado y transparente desde el primer diagnóstico hasta la optimización continua.</p>
+    </div>
+
+    <div class="proceso-timeline">
+      <div class="proceso-line" id="procesoLine"></div>
+      <div class="steps" id="procesoSteps">
+        <div class="step">
+          <div class="step-dot"><span>01</span></div>
+          <h3>Diagnóstico</h3>
+          <p>Analizamos tu negocio, audiencia y competencia para encontrar dónde están las oportunidades reales.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><span>02</span></div>
+          <h3>Estrategia</h3>
+          <p>Diseñamos el plan digital a tu medida y objetivos, con metas claras y plazos concretos.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><span>03</span></div>
+          <h3>Ejecución</h3>
+          <p>Creamos, lanzamos y publicamos con precisión. Diseño, contenido y campañas en marcha.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><span>04</span></div>
+          <h3>Optimización</h3>
+          <p>Medimos resultados, ajustamos y escalamos lo que funciona. Iteración constante.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section id="nosotros" class="nosotros-section" data-screen-label="04 Nosotros">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch;margin-bottom:3rem">
+      <span class="eyebrow">Por qué elegirnos</span>
+      <h2 class="section-title" style="margin-top:1rem">¿Por qué elegirnos?</h2>
+      <p class="section-sub" style="margin-bottom:0">No vendemos diseño bonito. Vendemos resultados — con un equipo que se mete de lleno en tu negocio.</p>
+    </div>
+
+    <div class="nosotros-grid">
+      <article class="why-item c1 reveal">
+        <div class="why-icon" aria-hidden="true">⚡</div>
+        <div>
+          <h3>Enfoque estratégico</h3>
+          <p>No solo diseño bonito, sino resultados medibles. Cada acción está conectada a un objetivo de negocio.</p>
+        </div>
+      </article>
+      <article class="why-item c2 reveal">
+        <div class="why-icon" aria-hidden="true">🎨</div>
+        <div>
+          <h3>Diseño profesional</h3>
+          <p>Identidad visual que transmite confianza inmediata y diferencia tu marca de la competencia.</p>
+        </div>
+      </article>
+      <article class="why-item c3 reveal">
+        <div class="why-icon" aria-hidden="true">📊</div>
+        <div>
+          <h3>Marketing orientado a conversiones</h3>
+          <p>Cada acción tiene un objetivo claro. Mediciones, KPIs y reportes simples que tú entiendes.</p>
+        </div>
+      </article>
+      <article class="why-item c4 reveal">
+        <div class="why-icon" aria-hidden="true">🔄</div>
+        <div>
+          <h3>Gestión integral</h3>
+          <p>Un solo equipo para todo tu marketing digital. Web, redes, contenido, ads y branding bajo el mismo techo.</p>
+        </div>
+      </article>
+      <article class="why-item c5 reveal" style="grid-column:1 / -1;max-width:540px;margin:0 auto">
+        <div class="why-icon" aria-hidden="true">🤝</div>
+        <div>
+          <h3>Atención personalizada</h3>
+          <p>Te acompañamos en cada etapa del proceso. Atendemos rápido, escuchamos primero y proponemos después.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section id="resultados" class="resultados-section" data-screen-label="05 Resultados">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch;margin-bottom:3rem">
+      <span class="eyebrow">Resultados</span>
+      <h2 class="section-title" style="margin-top:1rem">Lo que conseguimos para nuestros clientes</h2>
+      <p class="section-sub" style="margin-bottom:0">Resultados promedio en clientes activos durante los últimos 12 meses.</p>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi reveal"><div class="num" data-count="200" data-suffix="%" data-prefix="+">+0%</div><div class="lbl">Visibilidad online</div></div>
+      <div class="kpi reveal"><div class="num" data-count="3" data-suffix="x">0x</div><div class="lbl">Más leads calificados</div></div>
+      <div class="kpi reveal"><div class="num" data-count="150" data-suffix="%" data-prefix="+">+0%</div><div class="lbl">Aumento en ventas</div></div>
+      <div class="kpi reveal"><div class="num" data-count="98" data-suffix="%">0%</div><div class="lbl">Clientes satisfechos</div></div>
+    </div>
+
+    <div class="testimonios-grid">
+      <article class="tcard reveal">
+        <blockquote>Gracias a Techne Creativ, mi tienda online triplicó sus ventas en solo 3 meses. El equipo es increíble.</blockquote>
+        <div class="who">
+          <div class="avatar a1">MG</div>
+          <div><div class="name">María González</div><div class="role">Dueña de Boutique Rosé</div></div>
+        </div>
+      </article>
+      <article class="tcard reveal">
+        <blockquote>Su gestión de redes nos trajo más de 200 nuevos seguidores la primera semana. Resultados reales.</blockquote>
+        <div class="who">
+          <div class="avatar a2">CM</div>
+          <div><div class="name">Carlos Méndez</div><div class="role">Restaurante El Fogón</div></div>
+        </div>
+      </article>
+      <article class="tcard reveal">
+        <blockquote>El branding que crearon para mí es exactamente lo que necesitaba. Profesional, único y memorable.</blockquote>
+        <div class="who">
+          <div class="avatar a3">AR</div>
+          <div><div class="name">Ana Rojas</div><div class="role">Consultora Independiente</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="contact-section" data-screen-label="06 Contacto">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch;margin-bottom:3rem">
+      <span class="eyebrow">Contacto</span>
+      <h2 class="section-title" style="margin-top:1rem">Hablemos de tu proyecto</h2>
+      <p class="section-sub" style="margin-bottom:0">Agenda una consulta gratuita y cuéntanos qué necesitas. Te respondemos en menos de 24 horas.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="form-card reveal">
+        <form id="contact-form" action="https://formspree.io/f/mgoqanrj" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Nueva solicitud de cita — Techne Creativ">
+          <input type="hidden" name="_replyto" value="technecreativ@gmail.com">
+
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Nombre completo</label>
+              <input id="f-name" type="text" name="name" placeholder="Ej. María Pérez" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Correo electrónico</label>
+              <input id="f-email" type="email" name="email" placeholder="tu@correo.cl" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="f-phone">Teléfono / WhatsApp</label>
+              <input id="f-phone" type="tel" name="phone" placeholder="+56 9 1234 5678" required>
+            </div>
+            <div class="field">
+              <label for="f-service">Servicio de interés</label>
+              <select id="f-service" name="service" required>
+                <option value="">Elige una opción</option>
+                <option>Página Web</option>
+                <option>Landing Page</option>
+                <option>E-commerce</option>
+                <option>Community Management</option>
+                <option>Branding</option>
+                <option>Catálogo WhatsApp</option>
+                <option>Paquete Premium</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="f-date">Fecha preferida</label>
+              <input id="f-date" type="date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="f-time">Hora preferida</label>
+              <select id="f-time" name="time" required>
+                <option value="">Elige una opción</option>
+                <option>9:00</option><option>10:00</option><option>11:00</option><option>12:00</option>
+                <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-message">Descripción del proyecto (opcional)</label>
+            <textarea id="f-message" name="message" rows="4" placeholder="Cuéntanos brevemente qué necesitas…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-submit" id="submitBtn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="label">Enviar solicitud de cita →</span>
+          </button>
+          <div class="form-error" id="formError">Hubo un problema. Escríbenos a <a href="mailto:technecreativ@gmail.com" style="color:inherit;text-decoration:underline">technecreativ@gmail.com</a></div>
+        </form>
+
+        <div id="success" role="status" aria-live="polite">
+          <div class="check" aria-hidden="true">✓</div>
+          <h3>¡Solicitud enviada con éxito!</h3>
+          <p id="successMsg">Gracias, hemos recibido tu solicitud de cita. Te contactaremos pronto para confirmar. ¡Estamos emocionados de trabajar contigo! — El equipo de Techne Creativ</p>
+        </div>
+      </div>
+
+      <aside class="contact-info">
+        <div class="info-card reveal">
+          <div class="ic" aria-hidden="true">📅</div>
+          <div><div class="title">Respondemos en menos de 24 horas</div><div class="desc">Lunes a Viernes · 9:00 a 18:00 CL</div></div>
+        </div>
+        <div class="info-card reveal">
+          <div class="ic" aria-hidden="true">📍</div>
+          <div><div class="title">Atendemos a toda Chile</div><div class="desc">100% remoto · clientes en todo el país</div></div>
+        </div>
+        <div class="info-card reveal">
+          <div class="ic" aria-hidden="true">📧</div>
+          <div><div class="title">Escríbenos</div><div class="desc">technecreativ@gmail.com</div></div>
+        </div>
+        <div class="info-card reveal">
+          <div class="ic" aria-hidden="true">💬</div>
+          <div><div class="title">WhatsApp</div><div class="desc">+56 9 6517 4454</div></div>
+        </div>
+
+        <div class="contact-buttons reveal">
+          <a class="btn btn-green btn-block" href="https://wa.me/56965174454?text=Hola%20Techne%20Creativ%2C%20me%20interesa%20conocer%20sus%20servicios" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.4A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.4-8.4M12 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.1 12C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9 1.9 1.9 2.9 4.4 2.9 7 0 5.5-4.4 9.8-9.9 9.8m5.5-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.6 0 1.5 1.1 3 1.3 3.2.2.2 2.2 3.3 5.3 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 2 .1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <a class="btn btn-primary btn-block" href="https://calendly.com/technecreativ" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Agendar en Calendly
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a class="float-wa" href="https://wa.me/56965174454?text=Hola%20Techne%20Creativ%2C%20me%20interesa%20conocer%20sus%20servicios" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.4A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.4-8.4M12 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.1 12C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9 1.9 1.9 2.9 4.4 2.9 7 0 5.5-4.4 9.8-9.9 9.8m5.5-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.6 0 1.5 1.1 3 1.3 3.2.2.2 2.2 3.3 5.3 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 2 .1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3"/></svg>
+  <span class="tooltip">¡Chatea con nosotros!</span>
+</a>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <img class="brand-logo" src="assets/logo.png" alt="Techne Creativ" width="42" height="42">
+          <span>Techne Creativ</span>
+        </a>
+        <p>Agencia digital chilena. Diseño web, marketing y branding para microempresas que quieren crecer con estrategia.</p>
+        <div class="socials">
+          <a href="https://instagram.com/technecreativ" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8a4 4 0 0 1 3.4 3.4z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://facebook.com/technecreativ" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9V15h-2.5v-3h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12H17l-.5 3h-2.4v6.9A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="https://wa.me/56965174454" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.4A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.4-8.4M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.6 0 1.5 1.1 3 1.3 3.2.2.2 2.2 3.3 5.3 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 2 .1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#paquetes">Paquetes</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:technecreativ@gmail.com">technecreativ@gmail.com</a></li>
+          <li><a href="https://wa.me/56965174454" target="_blank" rel="noopener">+56 9 6517 4454</a></li>
+          <li><a href="https://calendly.com/technecreativ" target="_blank" rel="noopener">Agendar cita</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2025 Techne Creativ. Todos los derechos reservados.</div>
+      <div>Hecho con ⚡ en Chile</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TWEAKS PANEL ============ -->
+<aside class="tweaks-panel" id="tweaksPanel" aria-hidden="true">
+  <div class="tweaks-head">
+    <h4>Tweaks</h4>
+    <button class="tweaks-close" id="tweaksClose" aria-label="Cerrar Tweaks">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="tweaks-group">
+    <div class="tweaks-label">Fondo del sitio</div>
+    <div class="tweaks-swatches" id="themeSwatches">
+      <button class="tw-swatch" data-theme="negro" data-label="Negro" style="background:#0a0a0a"></button>
+      <button class="tw-swatch" data-theme="grafito" data-label="Grafito" style="background:#1d1d20"></button>
+      <button class="tw-swatch" data-theme="crema" data-label="Crema" style="background:#f5f3ef"></button>
+      <button class="tw-swatch" data-theme="marfil" data-label="Marfil" style="background:#fafaf7"></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+/* ---------------------------------------------------
+   Navbar scroll state + mobile menu
+--------------------------------------------------- */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+}, {passive:true});
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuBackdrop = document.getElementById('menuBackdrop');
+function toggleMenu(open){
+  hamburger.classList.toggle('open', open);
+  mobileMenu.classList.toggle('open', open);
+  menuBackdrop.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
+  mobileMenu.setAttribute('aria-hidden', !open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+hamburger.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')));
+menuBackdrop.addEventListener('click', () => toggleMenu(false));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+/* ---------------------------------------------------
+   Hero: video fallback + canvas waves
+--------------------------------------------------- */
+const video = document.getElementById('hero-video');
+const canvas = document.getElementById('hero-canvas');
+let wavesStarted = false;
+
+function showCanvasFallback(){
+  if (wavesStarted) return;
+  video.style.display = 'none';
+  canvas.style.display = 'block';
+  initWaves();
+  wavesStarted = true;
+}
+
+video.addEventListener('error', showCanvasFallback);
+video.addEventListener('loadeddata', () => {
+  if (!wavesStarted) canvas.style.display = 'none';
+});
+setTimeout(() => {
+  if (video.readyState < 2) showCanvasFallback();
+}, 3000);
+
+function initWaves(){
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 0;
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = {cyan:'#00FFFF', magenta:'#FF0040', yellow:'#FFE500', blue:'#0057FF'};
+  function hex2rgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+
+  const ribbons = [
+    {color:COLORS.cyan,    amp:90,  freq:0.006, speed:0.004,  phase:0,   yBase:0.38, width:130, alpha:0.55},
+    {color:COLORS.magenta, amp:75,  freq:0.008, speed:0.005,  phase:1.8, yBase:0.52, width:110, alpha:0.50},
+    {color:COLORS.blue,    amp:100, freq:0.005, speed:0.003,  phase:0.9, yBase:0.45, width:150, alpha:0.40},
+    {color:COLORS.yellow,  amp:50,  freq:0.010, speed:0.006,  phase:3.2, yBase:0.62, width:70,  alpha:0.45},
+    {color:COLORS.cyan,    amp:60,  freq:0.007, speed:0.0035, phase:2.5, yBase:0.28, width:80,  alpha:0.35},
+    {color:COLORS.magenta, amp:55,  freq:0.009, speed:0.0045, phase:4.1, yBase:0.70, width:65,  alpha:0.38},
+  ];
+
+  const strands = Array.from({length:28},(_,i)=>({
+    color:[COLORS.cyan,COLORS.magenta,COLORS.yellow,COLORS.blue][i%4],
+    amp:25+Math.random()*40,
+    freq:0.010+Math.random()*0.012,
+    speed:0.005+Math.random()*0.007,
+    phase:Math.random()*Math.PI*2,
+    yBase:0.10+Math.random()*0.80,
+    alpha:0.12+Math.random()*0.28,
+    width:0.8+Math.random()*2.2,
+  }));
+
+  function drawRibbon(r,t){
+    const [R,G,B] = hex2rgb(r.color);
+    const yc = r.yBase * H;
+    const hw = r.width/2;
+    ctx.beginPath();
+    for(let x=0;x<=W;x+=4){
+      const y = yc + Math.sin(x*r.freq + t*r.speed*60 + r.phase)*r.amp;
+      x===0 ? ctx.moveTo(x,y-hw) : ctx.lineTo(x,y-hw);
+    }
+    for(let x=W;x>=0;x-=4){
+      const y = yc + Math.sin(x*r.freq + t*r.speed*60 + r.phase)*r.amp;
+      ctx.lineTo(x,y+hw);
+    }
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(0,yc-r.amp-hw,0,yc+r.amp+hw);
+    grad.addColorStop(0,`rgba(${R},${G},${B},0)`);
+    grad.addColorStop(0.3,`rgba(${R},${G},${B},${r.alpha})`);
+    grad.addColorStop(0.5,`rgba(${R},${G},${B},${r.alpha*1.7})`);
+    grad.addColorStop(0.7,`rgba(${R},${G},${B},${r.alpha})`);
+    grad.addColorStop(1,`rgba(${R},${G},${B},0)`);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.beginPath();
+    for(let x=0;x<=W;x+=4){
+      const y = yc + Math.sin(x*r.freq + t*r.speed*60 + r.phase)*r.amp;
+      x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = `rgba(${R},${G},${B},${Math.min(1,r.alpha*2.8)})`;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+  }
+
+  function drawStrand(s,t){
+    const [R,G,B] = hex2rgb(s.color);
+    const yc = s.yBase * H;
+    ctx.beginPath();
+    for(let x=0;x<=W;x+=2){
+      const y = yc + Math.sin(x*s.freq + t*s.speed*60 + s.phase)*s.amp
+                   + Math.sin(x*s.freq*1.7 + t*s.speed*40 + s.phase*1.3)*s.amp*0.3;
+      x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = `rgba(${R},${G},${B},${s.alpha})`;
+    ctx.lineWidth = s.width;
+    ctx.shadowColor = `rgba(${R},${G},${B},0.5)`;
+    ctx.shadowBlur = 8;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function drawGlow(t){
+    [{x:0.20,y:0.40,c:COLORS.cyan,s:200},
+     {x:0.65,y:0.55,c:COLORS.magenta,s:180},
+     {x:0.45,y:0.32,c:COLORS.blue,s:160},
+     {x:0.82,y:0.38,c:COLORS.yellow,s:120}
+    ].forEach(g => {
+      const [R,Gv,B] = hex2rgb(g.c);
+      const pulse = 0.04 + 0.02*Math.sin(t*0.7 + g.x*8);
+      const rad = ctx.createRadialGradient(g.x*W,g.y*H,0,g.x*W,g.y*H,g.s);
+      rad.addColorStop(0,`rgba(${R},${Gv},${B},${pulse})`);
+      rad.addColorStop(0.5,`rgba(${R},${Gv},${B},${pulse*0.3})`);
+      rad.addColorStop(1,`rgba(${R},${Gv},${B},0)`);
+      ctx.fillStyle = rad;
+      ctx.fillRect(0,0,W,H);
+    });
+  }
+
+  function draw(ts){
+    t = ts * 0.001;
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(0,0,W,H);
+    drawGlow(t);
+    ctx.globalCompositeOperation = 'screen';
+    ribbons.forEach(r => drawRibbon(r,t));
+    strands.forEach(s => drawStrand(s,t));
+    ctx.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+/* ---------------------------------------------------
+   Hero entrance animations (GSAP)
+--------------------------------------------------- */
+if (window.gsap) {
+  const tl = gsap.timeline({defaults:{ease:'power3.out', duration:0.9}});
+  tl.from('[data-hero="badge"]',    {y:24, opacity:0})
+    .from('[data-hero="headline"]', {y:32, opacity:0}, 0.15)
+    .from('[data-hero="sub"]',      {y:24, opacity:0}, 0.30)
+    .from('[data-hero="ctas"]',     {y:20, opacity:0}, 0.45)
+    .from('[data-hero="stats"]',    {y:20, opacity:0}, 0.60);
+}
+
+/* ---------------------------------------------------
+   IntersectionObserver — reveal on scroll
+--------------------------------------------------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------------------------------------------------
+   Proceso timeline reveal
+--------------------------------------------------- */
+const procesoSteps = document.getElementById('procesoSteps');
+const procesoLine = document.getElementById('procesoLine');
+const procesoIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      procesoLine.classList.add('in');
+      procesoSteps.classList.add('in');
+      procesoIO.disconnect();
+    }
+  });
+}, {threshold:0.2});
+procesoIO.observe(procesoSteps);
+
+/* ---------------------------------------------------
+   KPI counters
+--------------------------------------------------- */
+const counters = document.querySelectorAll('[data-count]');
+const cIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
+    const dur = 1600;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      const display = target % 1 === 0 ? Math.round(val) : val.toFixed(1);
+      el.textContent = prefix + display + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    cIO.unobserve(el);
+  });
+}, {threshold:0.4});
+counters.forEach(c => cIO.observe(c));
+
+/* ---------------------------------------------------
+   Service card mouse glow
+--------------------------------------------------- */
+document.querySelectorAll('.svc-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left)/r.width*100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top)/r.height*100) + '%');
+  });
+});
+
+/* ---------------------------------------------------
+   Contact form
+--------------------------------------------------- */
+const form = document.getElementById('contact-form');
+const submitBtn = document.getElementById('submitBtn');
+const formError = document.getElementById('formError');
+const successDiv = document.getElementById('success');
+const successMsg = document.getElementById('successMsg');
+
+// Default the date to tomorrow
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+document.getElementById('f-date').min = tomorrow.toISOString().split('T')[0];
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formError.classList.remove('show');
+
+  // Native validation
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  const data = new FormData(form);
+  const name  = data.get('name');
+  const email = data.get('email');
+  const date  = data.get('date');
+  const time  = data.get('time');
+
+  submitBtn.classList.add('loading');
+  submitBtn.querySelector('.label').textContent = 'Enviando…';
+
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: {'Accept': 'application/json'}
+    });
+
+    if (res.ok) {
+      // Animate out form, animate in success
+      form.style.transition = 'opacity .35s ease';
+      form.style.opacity = '0';
+      setTimeout(() => {
+        form.style.display = 'none';
+        successMsg.innerHTML = `Gracias <strong>${escapeHtml(name)}</strong>, hemos recibido tu solicitud de cita. Te contactaremos a <strong>${escapeHtml(email)}</strong> para confirmar tu cita el <strong>${escapeHtml(formatDate(date))}</strong> a las <strong>${escapeHtml(time)}</strong>. ¡Estamos emocionados de trabajar contigo! — El equipo de Techne Creativ`;
+        successDiv.style.display = 'block';
+        successDiv.style.opacity = '0';
+        requestAnimationFrame(() => {
+          successDiv.style.transition = 'opacity .5s ease';
+          successDiv.style.opacity = '1';
+        });
+      }, 350);
+    } else {
+      throw new Error('bad response');
+    }
+  } catch (err) {
+    formError.classList.add('show');
+    submitBtn.classList.remove('loading');
+    submitBtn.querySelector('.label').textContent = 'Enviar solicitud de cita →';
+  }
+});
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatDate(iso){
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('es-CL', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+}
+
+/* ---------------------------------------------------
+   TWEAKS — Theme switcher with host persistence
+--------------------------------------------------- */
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "crema"
+}/*EDITMODE-END*/;
+
+function applyTheme(theme){
+  if (theme === 'negro' || !theme) {
+    document.body.removeAttribute('data-theme');
+  } else {
+    document.body.setAttribute('data-theme', theme);
+  }
+  document.querySelectorAll('#themeSwatches .tw-swatch').forEach(s => {
+    s.classList.toggle('active', s.dataset.theme === (theme || 'negro'));
+  });
+}
+
+// Apply persisted theme on load
+applyTheme(TWEAK_DEFAULTS.theme);
+
+const tweaksPanel = document.getElementById('tweaksPanel');
+const tweaksClose = document.getElementById('tweaksClose');
+
+// Theme swatch clicks
+document.querySelectorAll('#themeSwatches .tw-swatch').forEach(swatch => {
+  swatch.addEventListener('click', () => {
+    const theme = swatch.dataset.theme;
+    applyTheme(theme);
+    // Persist via host
+    try {
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{theme}}, '*');
+    } catch(e){}
+  });
+});
+
+// Close button
+tweaksClose.addEventListener('click', () => {
+  tweaksPanel.classList.remove('open');
+  tweaksPanel.setAttribute('aria-hidden', 'true');
+  try { window.parent.postMessage({type:'__edit_mode_dismissed'}, '*'); } catch(e){}
+});
+
+// Listen for host activate/deactivate — BEFORE announcing availability
+window.addEventListener('message', (e) => {
+  const data = e.data || {};
+  if (data.type === '__activate_edit_mode') {
+    tweaksPanel.classList.add('open');
+    tweaksPanel.setAttribute('aria-hidden', 'false');
+  } else if (data.type === '__deactivate_edit_mode') {
+    tweaksPanel.classList.remove('open');
+    tweaksPanel.setAttribute('aria-hidden', 'true');
+  }
+});
+
+// Announce availability AFTER listener is registered
+try { window.parent.postMessage({type:'__edit_mode_available'}, '*'); } catch(e){}
+</script>
+
+<!--
+INSTRUCCIONES PARA ACTIVAR EL FORMULARIO
+1. Ve a https://formspree.io → crea cuenta con technecreativ@gmail.com
+2. Crea un nuevo formulario → copia tu ID (ej: xpzvjkqw)
+3. Busca REEMPLAZAR_CON_TU_ID en este archivo y sustitúyelo
+4. El formulario enviará emails a technecreativ@gmail.com automáticamente
+
+INSTRUCCIONES PARA ACTIVAR CALENDLY
+1. Ve a https://calendly.com → crea cuenta con technecreativ@gmail.com
+2. Elige username: technecreativ
+3. Conecta tu Google Calendar en la configuración
+4. Activa Google Meet como ubicación de reunión
+5. Los botones ya apuntan a calendly.com/technecreativ — no cambies nada más
+
+INSTRUCCIONES PARA SUBIR A HOSTINGER
+1. Renombra este archivo como index.html
+2. Entra a hPanel → Administrador de archivos → public_html
+3. Sube el archivo index.html
+4. Activa SSL gratuito en la sección SSL de hPanel
+5. Tu sitio estará en línea en https://tudominio.cl
+-->
+</body>
+</html>
